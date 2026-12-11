@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一年期全方位減肥計劃甘特圖 (可拖拉調整任務時間軸)</title>
+<style>
+  :root {
+    --bg-body: #f4f7f6;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --diet-color: #10b981;
+    --diet-light: #d1fae5;
+    --workout-color: #3b82f6;
+    --workout-light: #dbeafe;
+    --sleep-color: #8b5cf6;
+    --sleep-light: #ede9fe;
+    --header-bg: #f8fafc;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    padding: 20px;
+    line-height: 1.5;
+  }
+
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  /* Top Header & Controls */
+  .top-bar {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+  }
+
+  .title-area h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .title-area p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .filter-group, .zoom-group, .action-group {
+    display: flex;
+    background: var(--header-bg);
+    padding: 4px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    gap: 2px;
+  }
+
+  button {
+    border: none;
+    background: transparent;
+    padding: 6px 11px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  button:hover {
+    color: var(--text-main);
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  button.active {
+    background: #ffffff;
+    color: var(--text-main);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-weight: 600;
+  }
+
+  button.btn-reset {
+    color: #dc2626;
+  }
+  button.btn-reset:hover {
+    background: #fee2e2;
+  }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    padding: 10px 24px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.83rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .drag-hint {
+    margin-left: auto;
+    color: #0f172a;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef3c7;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #fcd34d;
+    font-weight: 500;
+  }
+
+  /* Gantt Main Layout */
+  .gantt-wrapper {
+    display: flex;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Left Fixed Task Column */
+  .task-sidebar {
+    width: 310px;
+    min-width: 310px;
+    border-right: 2px solid var(--border-color);
+    background: #ffffff;
+    z-index: 10;
+    box-shadow: 2px 0 6px rgba(0,0,0,0.03);
+  }
+
+  .sidebar-header {
+    height: 64px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.88rem;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+  }
+
+  .task-row-label {
+    height: 54px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.86rem;
+    transition: background 0.15s;
+    gap: 8px;
+  }
+
+  .task-row-label:hover {
+    background: #f8fafc;
+  }
+
+  .task-row-label.category-header {
+    height: 38px;
+    background: #f1f5f9;
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: #334155;
+    letter-spacing: 0.5px;
+  }
+
+  .task-info-left {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .task-title {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-main);
+  }
+
+  .task-date-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-diet { background: var(--diet-light); color: #065f46; }
+  .badge-workout { background: var(--workout-light); color: #1e40af; }
+  .badge-sleep { background: var(--sleep-light); color: #5b21b6; }
+
+  /* Right Timeline Area */
+  .timeline-viewport {
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    cursor: grab;
+    user-select: none;
+    position: relative;
+    background: #ffffff;
+  }
+
+  .timeline-viewport.panning {
+    cursor: grabbing;
+  }
+
+  .timeline-viewport::-webkit-scrollbar {
+    height: 10px;
+  }
+  .timeline-viewport::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  .timeline-viewport::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 5px;
+  }
+  .timeline-viewport::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  .timeline-canvas {
+    position: relative;
+    min-width: 100%;
+  }
+
+  /* Timeline Header */
+  .timeline-header {
+    height: 64px;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+  }
+
+  .quarter-row {
+    height: 30px;
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .quarter-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+    border-right: 1px solid var(--border-color);
+    background: #f1f5f9;
+  }
+
+  .unit-row {
+    height: 34px;
+    display: flex;
+  }
+
+  .unit-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border-color);
+    font-weight: 500;
+  }
+
+  /* Timeline Grid & Bars */
+  .timeline-body {
+    position: relative;
+  }
+
+  .grid-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    pointer-events: none;
+  }
+
+  .grid-col {
+    border-right: 1px dashed #e2e8f0;
+    height: 100%;
+    position: relative;
+  }
+
+  .grid-col.quarter-end {
+    border-right: 1px solid #cbd5e1;
+  }
+
+  .timeline-row {
+    height: 54px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .timeline-row.category-header {
+    height: 38px;
+    background: rgba(241, 245, 249, 0.5);
+  }
+
+  /* Draggable & Resizable Gantt Bar */
+  .gantt-bar {
+    position: absolute;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.14);
+    cursor: grab;
+    z-index: 2;
+    transition: box-shadow 0.15s, filter 0.15s;
+  }
+
+  .gantt-bar:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+    z-index: 6;
+  }
+
+  .gantt-bar.dragging {
+    cursor: grabbing;
+    opacity: 0.92;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.28);
+    z-index: 20;
+    transition: none;
+  }
+
+  .bar-label-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    padding: 0 4px;
+  }
+
+  /* Left & Right Resize Handles */
+  .resize-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    cursor: ew-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 4;
+  }
+
+  .resize-handle::after {
+    content: "";
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.55);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .gantt-bar:hover .resize-handle::after,
+  .gantt-bar.dragging .resize-handle::after {
+    opacity: 1;
+  }
+
+  .resize-handle.left {
+    left: 0;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+  }
+
+  .resize-handle.right {
+    right: 0;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+  }
+
+  .bar-diet { background: linear-gradient(135deg, #10b981, #059669); }
+  .bar-workout { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+  .bar-sleep { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    background: rgba(15, 23, 42, 0.96);
+    color: #fff;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    max-width: 300px;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: 0 10px 20px -3px rgba(0,0,0,0.28);
+    display: none;
+    line-height: 1.5;
+  }
+
+  .tooltip-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+    color: #f8fafc;
+  }
+
+  .tooltip-meta {
+    color: #38bdf8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 200;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    .task-sidebar {
+      width: 200px;
+      min-width: 200px;
+    }
+    .drag-hint {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="top-bar">
+    <div class="title-area">
+      <h1>🎯 一年期全方位科學減肥計劃甘特圖</h1>
+      <p>直接拖拉每一項任務條可調整起訖週數，變更會自動儲存在瀏覽器中</p>
+    </div>
+
+    <div class="controls">
+      <!-- Category Filter -->
+      <div class="filter-group" id="categoryFilter">
+        <button class="active" data-filter="all">全部項目</button>
+        <button data-filter="diet">🥗 飲控</button>
+        <button data-filter="workout">🏋️ 運動</button>
+        <button data-filter="sleep">😴 睡眠</button>
+      </div>
+
+      <!-- Zoom Level -->
+      <div class="zoom-group" id="zoomControl">
+        <button data-zoom="120">緊湊 (全覽)</button>
+        <button class="active" data-zoom="220">標準 (月檢視)</button>
+        <button data-zoom="420">展開 (週細節)</button>
+      </div>
+
+      <!-- Reset / Export Actions -->
+      <div class="action-group">
+        <button id="exportJsonBtn" title="匯出目前調整後的排程JSON">💾 匯出排程</button>
+        <button class="btn-reset" id="resetBtn" title="恢復預設一年期排程">↺ 恢復預設</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend & Drag Hint -->
+  <div class="legend">
+    <div class="legend-item"><span class="dot" style="background: var(--diet-color);"></span>飲食控制</div>
+    <div class="legend-item"><span class="dot" style="background: var(--workout-color);"></span>運動訓練</div>
+    <div class="legend-item"><span class="dot" style="background: var(--sleep-color);"></span>睡眠恢復</div>
+    <div class="drag-hint">
+      <span>✋ <b>拖拉長條中間</b>：平移整段時程</span>
+      <span>｜</span>
+      <span>↔️ <b>拖拉長條左右邊緣</b>：縮放開始/結束週數</span>
+    </div>
+  </div>
+
+  <!-- Main Gantt Area -->
+  <div class="gantt-wrapper">
+    <!-- Left Fixed Sidebar -->
+    <div class="task-sidebar" id="taskSidebar">
+      <div class="sidebar-header">
+        <span>階段任務項目</span>
+        <span style="font-size: 0.75rem; font-weight: 500; color: var(--text-muted);">週數區間</span>
+      </div>
+      <div id="sidebarRows"></div>
+    </div>
+
+    <!-- Right Draggable Viewport -->
+    <div class="timeline-viewport" id="timelineViewport">
+      <div class="timeline-canvas" id="timelineCanvas">
+        <div class="timeline-header" id="timelineHeader"></div>
+        <div class="timeline-body" id="timelineBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Tooltip -->
+<div class="tooltip" id="tooltip"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // 52-week scale (0 to 52 weeks, 1 month = 4.3333 weeks, or 48-week clean grid: 12 months * 4 weeks = 48 weeks)
+  // Using 48-week grid (4 weeks per month = 12 months) makes snapping to exact weeks super intuitive!
+  const TOTAL_WEEKS = 48;
+  const WEEKS_PER_MONTH = 4;
+  const STORAGE_KEY = "weight_loss_gantt_v2_data";
+
+  const defaultGanttData = [
+    {
+      category: "diet",
+      categoryTitle: "🥗 飲食控制階段 (Nutrition & Diet)",
+      tasks: [
+        {
+          id: "d1",
+          name: "戒糖戒加工與飲食紀錄",
+          tag: "適應期",
+          startWeek: 0,
+          endWeek: 6,
+          desc: "戒除含糖飲料、精緻甜點與油炸物；每日拍照紀錄飲食並計算基礎代謝(BMR)與TDEE。"
+        },
+        {
+          id: "d2",
+          name: "溫和熱量赤字 (-300~500 kcal)",
+          tag: "穩定期",
+          startWeek: 6,
+          endWeek: 18,
+          desc: "維持每日 300~500 大卡熱量赤字，採 211 餐盤法（2份蔬菜、1份蛋白質、1份全穀雜糧）。"
+        },
+        {
+          id: "d3",
+          name: "高蛋白與碳循環調整",
+          tag: "突破期",
+          startWeek: 18,
+          endWeek: 30,
+          desc: "蛋白質提升至每公斤體重 1.6~2.0g；運動日採高碳水、休息日採低碳水，突破減重停滯期。"
+        },
+        {
+          id: "d4",
+          name: "週期性飲食休息 (Diet Break)",
+          tag: "修復期",
+          startWeek: 30,
+          endWeek: 34,
+          desc: "連續減脂後安排 4 週回到「維持熱量」，讓瘦素(Leptin)與甲狀腺荷爾蒙恢復正常。"
+        },
+        {
+          id: "d5",
+          name: "精準減脂微調",
+          tag: "雕塑期",
+          startWeek: 34,
+          endWeek: 42,
+          desc: "再次啟動溫和熱量赤字，減少鈉含量攝取並確保每日飲水量達體重 × 35~40ml。"
+        },
+        {
+          id: "d6",
+          name: "反向飲食與長期維持",
+          tag: "維持期",
+          startWeek: 42,
+          endWeek: 48,
+          desc: "每週逐步增加 50~100 大卡碳水與脂肪，將代謝拉回正常水平，建立終身不復胖飲食習慣。"
+        }
+      ]
+    },
+    {
+      category: "workout",
+      categoryTitle: "🏋️ 運動訓練階段 (Exercise & Training)",
+      tasks: [
+        {
+          id: "w1",
+          name: "日常活動量提升 (NEAT)",
+          tag: "全年度",
+          startWeek: 0,
+          endWeek: 48,
+          desc: "每天步行 8,000~10,000 步、能走樓梯不搭電梯，提高非運動性熱量消耗。"
+        },
+        {
+          id: "w2",
+          name: "低衝擊有氧與基礎核心",
+          tag: "建立習慣",
+          startWeek: 0,
+          endWeek: 10,
+          desc: "每週 3 次快走、超慢跑或游泳（每次 30~40 分鐘），搭配基礎核心穩定訓練避免關節受傷。"
+        },
+        {
+          id: "w3",
+          name: "全身性肌力訓練導入",
+          tag: "增肌啟動",
+          startWeek: 10,
+          endWeek: 24,
+          desc: "每週 2~3 次全身重訓（深蹲、硬舉、推拉動作），保留肌肉量並提升基礎代謝率。"
+        },
+        {
+          id: "w4",
+          name: "上下肢分化訓練 + HIIT",
+          tag: "燃脂強化",
+          startWeek: 24,
+          endWeek: 38,
+          desc: "進階為每週 3~4 次分化重訓，並加入每週 1~2 次高強度間歇訓練(HIIT)提升後燃效應。"
+        },
+        {
+          id: "w5",
+          name: "肌肥大與體態線條雕塑",
+          tag: "目標衝刺",
+          startWeek: 38,
+          endWeek: 48,
+          desc: "針對弱項肌群（背、臀、肩）加強漸進式超負荷，維持運動表現並雕塑緊實線條。"
+        }
+      ]
+    },
+    {
+      category: "sleep",
+      categoryTitle: "😴 睡眠與恢復階段 (Sleep & Recovery)",
+      tasks: [
+        {
+          id: "s1",
+          name: "固定起床時間與晨間日照",
+          tag: "生理時鐘",
+          startWeek: 0,
+          endWeek: 12,
+          desc: "不論平日假日固定時間起床，醒後 30 分鐘內接觸自然光 10 分鐘，校準褪黑激素分泌。"
+        },
+        {
+          id: "s2",
+          name: "睡前 1 小時數位排毒",
+          tag: "深層睡眠",
+          startWeek: 8,
+          endWeek: 48,
+          desc: "睡前 60 分鐘遠離藍光螢幕、調暗室內燈光，改為閱讀或伸展，提升深層睡眠比例。"
+        },
+        {
+          id: "s3",
+          name: "咖啡因與晚餐時間控管",
+          tag: "品質優化",
+          startWeek: 12,
+          endWeek: 32,
+          desc: "下午 2 點後不攝取咖啡因；睡前 3 小時完成晚餐，避免胃食道逆流與夜間胰島素波動。"
+        },
+        {
+          id: "s4",
+          name: "壓力皮質醇管理與伸展",
+          tag: "荷爾蒙平衡",
+          startWeek: 24,
+          endWeek: 48,
+          desc: "確保每晚 7~8 小時充足睡眠；高強度訓練日搭配泡澡、筋膜放鬆與腹式呼吸降低皮質醇。"
+        }
+      ]
+    }
+  ];
+
+  // Load saved data or clone default
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultGanttData));
+  }
+
+  function saveData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ganttData));
+    } catch (e) {}
+  }
+
+  let ganttData = loadData();
+
+  const months = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "11月", "12月"];
+  const quarters = [
+    { name: "Q1 第一季：習慣建立與適應期", span: 3 },
+    { name: "Q2 第二季：穩定燃脂與肌力成長期", span: 3 },
+    { name: "Q3 第三季：停滯突破與代謝修復期", span: 3 },
+    { name: "Q4 第四季：線條雕塑與不復胖維持期", span: 3 }
+  ];
+
+  let monthWidth = 220; // pixels per month (4 weeks)
+  let currentFilter = "all";
+
+  const sidebarRowsEl = document.getElementById("sidebarRows");
+  const timelineHeaderEl = document.getElementById("timelineHeader");
+  const timelineBodyEl = document.getElementById("timelineBody");
+  const timelineCanvasEl = document.getElementById("timelineCanvas");
+  const viewportEl = document.getElementById("timelineViewport");
+  const tooltipEl = document.getElementById("tooltip");
+  const toastEl = document.getElementById("toast");
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastEl._timer);
+    toastEl._timer = setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 2200);
+  }
+
+  function formatWeekRange(startWeek, endWeek) {
+    const startMonth = Math.floor(startWeek / 4) + 1;
+    const startWInMonth = (startWeek % 4) + 1;
+    const endMonth = Math.floor((endWeek - 1) / 4) + 1;
+    const endWInMonth = ((endWeek - 1) % 4) + 1;
+    const duration = endWeek - startWeek;
+    return `${startMonth}月W${startWInMonth} ~ ${endMonth}月W${endWInMonth} (共${duration}週)`;
+  }
+
+  function findTaskById(taskId) {
+    for (const group of ganttData) {
+      const task = group.tasks.find(t => t.id === taskId);
+      if (task) return task;
+    }
+    return null;
+  }
+
+  function renderGantt() {
+    const totalWidth = monthWidth * 12;
+    const weekWidth = monthWidth / WEEKS_PER_MONTH;
+    timelineCanvasEl.style.width = totalWidth + "px";
+
+    // 1. Render Header (Quarters + Months/Weeks)
+    let headerHTML = `<div class="quarter-row">`;
+    quarters.forEach(q => {
+      headerHTML += `<div class="quarter-cell" style="width: ${q.span * monthWidth}px;">${q.name}</div>`;
+    });
+    headerHTML += `</div><div class="unit-row">`;
+
+    for (let m = 0; m < 12; m++) {
+      if (monthWidth >= 350) {
+        for (let w = 1; w <= 4; w++) {
+          headerHTML += `<div class="unit-cell" style="width: ${weekWidth}px;">${months[m]} W${w}</div>`;
+        }
+      } else {
+        headerHTML += `<div class="unit-cell" style="width: ${monthWidth}px;">第 ${m + 1} 個月 (${months[m]})</div>`;
+      }
+    }
+    headerHTML += `</div>`;
+    timelineHeaderEl.innerHTML = headerHTML;
+
+    // 2. Render Sidebar & Timeline Body
+    let sidebarHTML = "";
+    let bodyHTML = `<div class="grid-lines">`;
+    for (let m = 0; m < 12; m++) {
+      const isQuarterEnd = (m + 1) % 3 === 0;
+      bodyHTML += `<div class="grid-col ${isQuarterEnd ? 'quarter-end' : ''}" style="width: ${monthWidth}px;"></div>`;
+    }
+    bodyHTML += `</div>`;
+
+    ganttData.forEach(group => {
+      if (currentFilter !== "all" && currentFilter !== group.category) return;
+
+      // Category Header Row
+      sidebarHTML += `<div class="task-row-label category-header">${group.categoryTitle}</div>`;
+      bodyHTML += `<div class="timeline-row category-header"></div>`;
+
+      // Task Rows
+      group.tasks.forEach(task => {
+        const badgeClass = `badge-${group.category}`;
+        const barClass = `bar-${group.category}`;
+        const leftPx = task.startWeek * weekWidth;
+        const widthPx = (task.endWeek - task.startWeek) * weekWidth;
+        const rangeText = formatWeekRange(task.startWeek, task.endWeek);
+
+        sidebarHTML += `
+          <div class="task-row-label" title="${task.name}">
+            <div class="task-info-left">
+              <span class="task-title">${task.name}</span>
+              <span class="task-date-sub" id="sub-${task.id}">${rangeText}</span>
+            </div>
+            <span class="badge ${badgeClass}">${task.tag}</span>
+          </div>
+        `;
+
+        bodyHTML += `
+          <div class="timeline-row">
+            <div class="gantt-bar ${barClass}"
+                 data-id="${task.id}"
+                 style="left: ${leftPx}px; width: ${widthPx}px;">
+              <div class="resize-handle left" data-action="resize-left" title="拖拉調整開始時間"></div>
+              <span class="bar-label-text">${task.name}</span>
+              <div class="resize-handle right" data-action="resize-right" title="拖拉調整結束時間"></div>
+            </div>
+          </div>
+        `;
+      });
+    });
+
+    sidebarRowsEl.innerHTML = sidebarHTML;
+    timelineBodyEl.innerHTML = bodyHTML;
+
+    attachInteractions();
+  }
+
+  // Interactive Bar Dragging (Move / Resize Left / Resize Right) + Tooltip
+  let activeDrag = null; // { mode: 'move'|'resize-left'|'resize-right', task, barEl, startX, origStartWeek, origEndWeek }
+
+  function attachInteractions() {
+    const bars = document.querySelectorAll(".gantt-bar");
+
+    bars.forEach(bar => {
+      const taskId = bar.dataset.id;
+      const task = findTaskById(taskId);
+      if (!task) return;
+
+      // Tooltip Hover
+      bar.addEventListener("mouseenter", (e) => {
+        if (activeDrag) return;
+        updateTooltipContent(task);
+        tooltipEl.style.display = "block";
+        positionTooltip(e);
+      });
+
+      bar.addEventListener("mousemove", (e) => {
+        if (activeDrag) return;
+        positionTooltip(e);
+      });
+
+      bar.addEventListener("mouseleave", () => {
+        if (!activeDrag) tooltipEl.style.display = "none";
+      });
+
+      // Mousedown on Bar or Resize Handles
+      bar.addEventListener("mousedown", (e) => {
+        e.stopPropagation(); // Prevent viewport panning
+        const action = e.target.dataset.action || "move";
+        activeDrag = {
+          mode: action,
+          task: task,
+          barEl: bar,
+          startX: e.clientX,
+          origStartWeek: task.startWeek,
+          origEndWeek: task.endWeek
+        };
+        bar.classList.add("dragging");
+        updateTooltipContent(task);
+        tooltipEl.style.display = "block";
+        positionTooltip(e);
+      });
+    });
+  }
+
+  function updateTooltipContent(task) {
+    const rangeStr = formatWeekRange(task.startWeek, task.endWeek);
+    tooltipEl.innerHTML = `
+      <div class="tooltip-title">${task.name}</div>
+      <div class="tooltip-meta">📅 ${rangeStr} ｜ 🏷️ ${task.tag}</div>
+      <div>${task.desc}</div>
+    `;
+  }
+
+  function positionTooltip(e) {
+    const x = Math.min(e.clientX + 14, window.innerWidth - 315);
+    const y = Math.min(e.clientY + 14, window.innerHeight - 140);
+    tooltipEl.style.left = x + "px";
+    tooltipEl.style.top = y + "px";
+  }
+
+  // Global Mouse Move & Up for Bar Dragging
+  window.addEventListener("mousemove", (e) => {
+    if (!activeDrag) return;
+    e.preventDefault();
+
+    const weekWidth = monthWidth / WEEKS_PER_MONTH;
+    const deltaPx = e.clientX - activeDrag.startX;
+    const deltaWeeks = Math.round(deltaPx / weekWidth);
+
+    const { mode, task, barEl, origStartWeek, origEndWeek } = activeDrag;
+    const duration = origEndWeek - origStartWeek;
+
+    if (mode === "move") {
+      let newStart = origStartWeek + deltaWeeks;
+      newStart = Math.max(0, Math.min(TOTAL_WEEKS - duration, newStart));
+      task.startWeek = newStart;
+      task.endWeek = newStart + duration;
+    } else if (mode === "resize-left") {
+      let newStart = origStartWeek + deltaWeeks;
+      newStart = Math.max(0, Math.min(origEndWeek - 1, newStart));
+      task.startWeek = newStart;
+    } else if (mode === "resize-right") {
+      let newEnd = origEndWeek + deltaWeeks;
+      newEnd = Math.max(origStartWeek + 1, Math.min(TOTAL_WEEKS, newEnd));
+      task.endWeek = newEnd;
+    }
+
+    // Update DOM immediately
+    barEl.style.left = (task.startWeek * weekWidth) + "px";
+    barEl.style.width = ((task.endWeek - task.startWeek) * weekWidth) + "px";
+
+    const subLabel = document.getElementById(`sub-${task.id}`);
+    if (subLabel) {
+      subLabel.textContent = formatWeekRange(task.startWeek, task.endWeek);
+    }
+
+    updateTooltipContent(task);
+    positionTooltip(e);
+  });
+
+  window.addEventListener("mouseup", () => {
+    if (activeDrag) {
+      activeDrag.barEl.classList.remove("dragging");
+      saveData();
+      showToast(`已更新「${activeDrag.task.name}」：${formatWeekRange(activeDrag.task.startWeek, activeDrag.task.endWeek)}`);
+      activeDrag = null;
+      tooltipEl.style.display = "none";
+    }
+  });
+
+  // Background Viewport Drag-to-Scroll (when dragging empty grid area)
+  let isPanning = false;
+  let panStartX = 0;
+  let panScrollLeft = 0;
+
+  viewportEl.addEventListener("mousedown", (e) => {
+    if (activeDrag) return;
+    isPanning = true;
+    viewportEl.classList.add("panning");
+    panStartX = e.pageX - viewportEl.offsetLeft;
+    panScrollLeft = viewportEl.scrollLeft;
+  });
+
+  viewportEl.addEventListener("mouseleave", () => {
+    isPanning = false;
+    viewportEl.classList.remove("panning");
+  });
+
+  viewportEl.addEventListener("mouseup", () => {
+    isPanning = false;
+    viewportEl.classList.remove("panning");
+  });
+
+  viewportEl.addEventListener("mousemove", (e) => {
+    if (!isPanning || activeDrag) return;
+    e.preventDefault();
+    const x = e.pageX - viewportEl.offsetLeft;
+    const walk = (x - panStartX) * 1.4;
+    viewportEl.scrollLeft = panScrollLeft - walk;
+  });
+
+  // Filter Buttons
+  document.querySelectorAll("#categoryFilter button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#categoryFilter button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderGantt();
+    });
+  });
+
+  // Zoom Buttons
+  document.querySelectorAll("#zoomControl button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#zoomControl button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const ratio = viewportEl.scrollLeft / (monthWidth * 12);
+      monthWidth = parseInt(btn.dataset.zoom, 10);
+      renderGantt();
+      viewportEl.scrollLeft = ratio * (monthWidth * 12);
+    });
+  });
+
+  // Reset Button
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    ganttData = JSON.parse(JSON.stringify(defaultGanttData));
+    saveData();
+    renderGantt();
+    showToast("已恢復為預設一年期減肥排程");
+  });
+
+  // Export Schedule Button
+  document.getElementById("exportJsonBtn").addEventListener("click", () => {
+    const summary = ganttData.map(g => ({
+      類別: g.categoryTitle,
+      任務清單: g.tasks.map(t => ({
+        項目: t.name,
+        標籤: t.tag,
+        開始週: `第 ${t.startWeek + 1} 週`,
+        結束週: `第 ${t.endWeek} 週`,
+        區間: formatWeekRange(t.startWeek, t.endWeek),
+        執行內容: t.desc
+      }))
+    }));
+    const blob = new Blob([JSON.stringify(summary, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "my_weight_loss_schedule.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("已匯出您的客製化排程檔案！");
+  });
+
+  // Initial Render
+  renderGantt();
+</script>
+
+</body>
+</html>
